@@ -1,0 +1,10 @@
+node_modules/
+.tmp/
+
+# Local dev-input queue ("Needs dev input")
+NEEDS_DEV_INPUT.md
+
+# Local dev: environment, dev log, Playwright MCP output
+.env.local
+.dev.log
+.playwright-mcp/

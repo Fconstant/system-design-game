@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHANGE TITLE</title>
+<!-- Shared style and behavior: .agents/skills/change-overview/assets. Each is linked twice, for the
+     active change (3 levels up) and the archived one (4 levels up); the missing path fails silently. -->
+<link rel="stylesheet" href="../../../.agents/skills/change-overview/assets/overview.css">
+<link rel="stylesheet" href="../../../../.agents/skills/change-overview/assets/overview.css">
+<script defer src="../../../.agents/skills/change-overview/assets/overview.js"></script>
+<script defer src="../../../../.agents/skills/change-overview/assets/overview.js"></script>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>CHANGE TITLE</h1>
+  <p class="lede">What changes, for whom, in one line.</p>
+  <ul class="chips">
+    <li>capability-name</li>
+  </ul>
+</header>
+
+<section>
+  <h2>Por quê</h2>
+  <p>One or two sentences.</p>
+</section>
+
+<section>
+  <h2>Antes → depois</h2>
+  <div class="compare">
+    <div class="before"><h3>Hoje</h3><p>…</p></div>
+    <div class="after"><h3>Com a change</h3><p>…</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Exemplos</h2>
+  <div class="compare">
+    <div class="before"><h3><code>collection/doc-id</code> hoje</h3><pre class="diff">{
+  "field": "value"
+}</pre></div>
+    <div class="after"><h3><code>collection/doc-id</code> com a change</h3><pre class="diff">{
+<span class="add">  "new_field": "value",</span><span class="del">  "old_field": "value",</span>}</pre></div>
+  </div>
+</section>
+
+<section>
+  <h2>Como flui</h2>
+  <figure>
+    <pre class="mermaid">
+flowchart LR
+  A[Origem] --> B[Destino]
+    </pre>
+    <figcaption>One line on what to look at.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Decisões</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>1. Title</h3>
+      <p>What was decided, in one sentence.</p>
+      <p class="why">Why, in one line.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Etapas</h2>
+  <ol class="steps">
+    <li><span><strong>Stage A</strong>: what it delivers.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Fora do escopo</h2>
+  <ul class="chips">
+    <li>Label</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Riscos</h2>
+  <ul class="plain">
+    <li>…</li>
+  </ul>
+</section>
+
+<footer>
+  Detalhe para quem implementa: <a href="proposal.md">proposal</a> · <a href="design.md">design</a> · <a href="tasks.md">tasks</a> · <a href="specs/">specs</a>
+</footer>
+
+</main>
+</body>
+</html>

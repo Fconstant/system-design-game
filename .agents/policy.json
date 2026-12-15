@@ -1,0 +1,4 @@
+{
+  "confirm": [],
+  "sessionStart": "bun scripts/git/ship.ts preflight"
+}

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec bun "$(git rev-parse --show-toplevel)/scripts/git/check-names.ts" commit-subject "$(grep -v '^#' "$1" | head -n 1)"

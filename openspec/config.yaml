@@ -1,0 +1,95 @@
+schema: spec-driven
+
+context: |
+  Repo rules are in `AGENTS.md`; current decisions in `CONTEXT.md`; terms in
+  `docs/glossary.md`. Decisions live in `docs/records/` and the Baseline:
+  artifacts link them, never restate them.
+
+  Writing artifacts:
+  - Written for the agent that implements: complete, each fact once, in its
+    owner artifact; the others point to it (`proposal, Ordering`; `design, 3`).
+  - Short sentences, one idea each; no chains of semicolons and parentheses.
+    Name a file or function only where the implementer needs it to act; do
+    not narrate the code.
+  - `overview.html` (skill `change-overview`) is the layer for people.
+
+  Interviewing (explore, propose, design):
+  - The user designs the solution. Ask one question at a time, and ask for
+    their reasoning before giving yours. Explain unfamiliar concepts briefly.
+  - Recommend only with evidence, as a recommendation, not a decision. Offer
+    alternatives when useful or when the user is stuck.
+  - A stated preference approves that point only, not the design around it.
+  - Ask about choices that shape the design. For details, assume the
+    recommended default and list these assumptions in the design, apart from
+    the user's decisions, so they can be challenged.
+
+rules:
+  proposal:
+    - The only artifact that links the owning record or Baseline section.
+      Other artifacts link the proposal.
+    - "Why: three sentences at most."
+    - "What Changes: one bullet per observable behavior, one line each."
+    - "Impact: areas and modules, not every file."
+    - "Out of scope: short labels. Name the change that covers an item only when
+      one does."
+    - Ordering with other changes, when it matters, lives here only.
+  specs:
+    - Behavior only. Link the owning decision instead of restating its rationale.
+    - Each requirement within 500 characters (`openspec validate --strict`).
+      Move examples and edge cases into scenarios, or split it.
+  design:
+    - "Context: five bullets at most, only what the decisions depend on and the
+      code does not show."
+    - "Decisions: numbered, `N. **Title.** One or two sentences.` Mark the ones
+      the user decided. Only the implementation choices this change makes."
+    - "Alternatives: only for a real fork, one line each with why it lost."
+    - No spec-delta table, and nothing restated from the proposal or the specs.
+  tasks:
+    - "One task is one unit of work (one behavior to test, one step to build,
+      one check to run), at most 25 words. The how goes in the design, pointed
+      to (`design, 3`)."
+    - "Test first: each observable behavior of the specs, failure modes
+      included, gets its own task `Test: <behavior> (<test file>)`; then one
+      task builds what makes the section's tests pass. Where no automated test
+      applies (docs, config, generated files), say why in one clause and use
+      the validation command."
+    - Each section ends with a task that runs its checks; a task names its own
+      check only when it differs.
+    - "Example: `- [ ] 2.1 Test: a branch outside the naming rule is refused
+      (scripts/git/ship.test.ts).` / `- [ ] 2.2 Write the check in
+      scripts/git/ship.ts (design, 4).` / `- [ ] 2.3 Run bun run
+      validate:scripts.`"
+    - "Groups of sections that are reviewed together are stages: say so in the
+      section titles (`## 3. Stage 2 — ...`)."
+    - "The file ends, in this order: one local check task when a person can
+      observe the change (`docs/agents/coding.md`, Local checks; else say why it
+      is skipped); then `bun run validate`."
+
+operations:
+  apply:
+    guidance:
+      - Commit the change's artifacts in their own commit, before the first
+        stage's code. Task ticks go in the commit of the stage that ticks them.
+      - "Write each section's tests first and confirm they fail for the expected
+        reason; then the code that makes them pass. Tick the section's tasks in
+        one edit once its checks pass, not one task at a time."
+      - "A stage is the sections `tasks.md` groups, or one section when it
+        groups none. At the end of each stage: run its checks, then stop for the
+        user's approval, uncommitted. Commit it once approved, then start the
+        next. Run a stage `judge-round` before the stop only when the stage
+        changes a public contract, stored data, security or infra; other stages
+        have none unless the user asks."
+      - "After the last stage is approved and committed: `judge-round` with the
+        change name and no stage, before suggesting archive."
+      - "A stop's report gets a `cold-read` only when it asks the user a decision;
+        approving the stage alone does not."
+      - "`--yolo` (only when the user passes it): no stops; after the last
+        stage, one `judge-round` with no stage, then stop before commit and
+        archive."
+  archive:
+    guidance:
+      - "In the archive commit, delete `.tmp/JUDGEMENTS.md` and the change's prototype
+        folder (`.tmp/prototypes/<change>-<screen>/`), with its gist if it has one."
+      - Then run `bun run validate:docs` and fix what it reports, such as a
+        requirement past the length limit or a relative link the move broke.
+skillsScope: project

@@ -1,0 +1,151 @@
+/* Shared style of every openspec/changes/<name>/overview.html. The pages hold content only;
+   the class vocabulary below is the whole contract (see ../SKILL.md). Nexus palette, as in the
+   brand-theme spec. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #dedce2;
+  --surface: #ffffff;
+  --text: #29282c;
+  --muted: #535158;
+  --border: #b0aeb4;
+  --accent: #6028ef;
+  --add: #1f7a4d;
+  --del: #b3261e;
+  --add-bg: #e6f4ec;
+  --del-bg: #fbe9e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2f3136;
+    --surface: #3a3d43;
+    --text: #f5f7fa;
+    --muted: #c7c5cb;
+    --border: #5a5d63;
+    --accent: #c4b5fd;
+    --add: #7fd4a6;
+    --del: #f2a39b;
+    --add-bg: #24382e;
+    --del-bg: #43292a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  display: grid;
+  gap: 2rem;
+}
+
+a { color: var(--accent); }
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.5rem; }
+h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+h3 { font-size: 1rem; margin: 0 0 0.35rem; }
+p { margin: 0; }
+
+.lede { font-size: 1.15rem; color: var(--muted); }
+
+/* Chips: ticket, capabilities, status in the header; labels in "Fora do escopo". */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.chips li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--surface);
+}
+
+/* Cards: decisions and any grid of short items. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+  gap: 1rem;
+}
+.card, .compare > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.why { color: var(--muted); font-size: 0.9rem; }
+.why::before { content: "→ "; }
+
+/* Before and after, side by side; stacks on a narrow screen. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+  gap: 1rem;
+}
+.compare > .before { border-top: 0.25rem solid var(--del); }
+.compare > .after { border-top: 0.25rem solid var(--add); }
+.compare ul { margin: 0; padding-left: 1.1rem; }
+.compare pre { margin-top: 0.5rem; }
+
+/* Diagrams and text sketches (call tree, file tree, diff). */
+pre {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font: 0.85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+pre.mermaid { text-align: center; }
+pre.diff .add { color: var(--add); background: var(--add-bg); display: block; }
+pre.diff .del { color: var(--del); background: var(--del-bg); display: block; }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+figure { margin: 0; }
+
+/* Stages of tasks.md, one line each. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; counter-reset: step; }
+.steps li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

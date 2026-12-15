@@ -1,0 +1,29 @@
+{
+  "name": "system-design-game",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "bun scripts/dev/setup.ts",
+    "doctor": "bun scripts/dev/doctor.ts all",
+    "validate": "bun run validate:docs && bun run validate:scripts",
+    "validate:docs": "bun scripts/docs/check-context.ts && bun scripts/docs/validate-openspec.ts && bun scripts/docs/check-openspec-generated.ts && bun scripts/docs/check-agent-policy.ts",
+    "validate:scripts": "biome check && tsc --noEmit && bun test scripts",
+    "context-check": "bun scripts/docs/check-context.ts",
+    "format": "biome check --write",
+    "secrets": "bun scripts/ci/scan-secrets.ts",
+    "audit": "bun audit --prod",
+    "ship": "bun scripts/git/ship.ts",
+    "pending": "bun scripts/agents/pending.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@fission-ai/openspec": "2.4.1",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}
