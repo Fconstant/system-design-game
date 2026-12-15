@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; font: 1rem/1.6 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 64rem); margin: 3rem auto; }
+button, input, select, textarea { font: inherit; }
+button { padding: .5rem .85rem; color: ButtonText; background: ButtonFace; border: 1px solid GrayText; border-radius: .4rem; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
