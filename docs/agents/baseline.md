@@ -2,7 +2,7 @@
 
 ## 1. Product
 
-TBD — decided via record.
+Draft in [`docs/planning/product-vision.md`](../planning/product-vision.md); decisions in force in `docs/records/`. Frameworks and stack for the app remain open (see section 2).
 
 ## 2. Architecture and stack
 
